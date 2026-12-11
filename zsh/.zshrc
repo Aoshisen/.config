@@ -11,8 +11,7 @@ fi
 # 公开的环境变量（含 ZSH、NVM_DIR、PATH 等）
 source "$ZDOTDIR/env.zsh"
 
-# 隐私环境变量（已 gitignore；没有该文件也不会报错）
-[[ -f "$ZDOTDIR/env.local.zsh" ]] && source "$ZDOTDIR/env.local.zsh"
+# 注：env.local.zsh（隐私变量）已在 .zshenv 中加载，这里不再重复
 
 source "$ZDOTDIR/aliases.zsh"
 source "$ZDOTDIR/nvm.zsh"
@@ -30,3 +29,6 @@ function y() {
   [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
   rm -f -- "$tmp"
 }
+
+# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
+[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh

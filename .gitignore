@@ -10,5 +10,13 @@ zsh/.zsh_history
 zsh/.zsh_sessions/
 zsh/.p10k-instant-prompt-*.zsh
 
+# ===== 应用缓存 / 自动生成，不入库 =====
+raycast/
+zed/
+
+# ===== yazi 自动备份文件 =====
+yazi/keymap.bak.toml
+yazi/keymap.toml-*
+
 # ===== macOS =====
 .DS_Store

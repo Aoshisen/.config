@@ -1,3 +1,13 @@
 [opener]
-edit = [{ run = '${EDITOR:-nvim} "$@"', desc = "$EDITOR", block = true, for = "unix" }]
+edit    = [{ run = '${EDITOR:-nvim} %s',             desc = "nvim",       block = true, for = "unix" }]
+code    = [{ run = "code %s",                        desc = "VS Code",                   for = "unix" }]
+browser = [{ run = 'open -a "Google Chrome" %s',     desc = "Chrome",                    for = "macos" }]
+open    = [{ run = "open %s",                        desc = "系统默认应用",               for = "macos" }]
 
+[open]
+# Enter / o：用列表第一个（nvim）打开；
+# O：弹出选择器，可选 nvim / VS Code / Chrome / 系统默认应用。
+prepend_rules = [
+  { mime = "text/*", use = ["edit", "code", "browser", "open"] },
+  { url = "*.{md,markdown,txt,rst,log,json,jsonc,json5,yaml,yml,toml,ini,conf,cfg,env,lua,sh,zsh,bash,py,js,jsx,ts,tsx,rs,go,c,h,cc,cpp,hpp,cs,java,kt,swift,rb,php,html,css,scss,sql,xml,patch,diff}", use = ["edit", "code", "browser", "open"] },
+]
